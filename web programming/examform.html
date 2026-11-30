@@ -1,0 +1,100 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Exam Form</title>
+</head>
+
+<body bgcolor="teal">
+
+<h1>ONLINE EXAM</h1>
+
+<form name="exam" onsubmit="return Submit()">
+
+<label>Enter your exam:</label>
+<input type="text" name="name" id="name">
+<br><br>
+
+<label>Register number:</label>
+<input type="text" name="rno" id="rno">
+<br><br>
+
+<label>Date:</label>
+<input type="date" name="date" id="date">
+<br><br>
+
+<h1>QUESTIONS</h1>
+<h2>Attend all the questions</h2>
+
+<label>1. What does HTML stand for?</label><br>
+<input type="radio" name="q1" value="hyper">Hyper Text Markup Language<br>
+<input type="radio" name="q1" value="high">High Text Machine Language<br>
+<input type="radio" name="q1" value="simple">Simple Markup Language<br><br>
+
+<label>2. How many heading tags are available in HTML?</label><br>
+<input type="radio" name="q2" value="six">6<br>
+<input type="radio" name="q2" value="four">4<br>
+<input type="radio" name="q2" value="three">3<br><br>
+
+<label>3. What is the difference between opening and closing tags?</label><br>
+<input type="radio" name="q3" value="both">Both have slash<br>
+<input type="radio" name="q3" value="slash">Closing tag has slash<br>
+<input type="radio" name="q3" value="no">There is no difference<br><br>
+
+<label>4. Which tag is used to create a hyperlink?</label><br>
+<input type="radio" name="q4" value="a">&lt;a&gt;<br>
+<input type="radio" name="q4" value="p">&lt;p&gt;<br>
+<input type="radio" name="q4" value="h1">&lt;h1&gt;<br><br>
+
+<label>5. Which tag is used to insert an image?</label><br>
+<input type="radio" name="q5" value="img">&lt;img&gt;<br>
+<input type="radio" name="q5" value="table">&lt;table&gt;<br>
+<input type="radio" name="q5" value="body">&lt;body&gt;<br><br>
+
+<input type="submit" value="Submit">
+<input type="reset" value="Clear">
+
+</form>
+
+<script>
+
+function Submit()
+{
+    if(document.exam.name.value == "")
+    {
+        alert("Name can't be blank");
+        return false;
+    }
+
+    if(document.exam.rno.value == "")
+    {
+        alert("Register number can't be blank");
+        return false;
+    }
+
+    var m = 0;
+
+    if(document.exam.q1.value == "hyper")
+        m++;
+
+    if(document.exam.q2.value == "six")
+        m++;
+
+    if(document.exam.q3.value == "slash")
+        m++;
+
+    if(document.exam.q4.value == "a")
+        m++;
+
+    if(document.exam.q5.value == "img")
+        m++;
+
+    alert("Thank you! Your mark is: " + m + "/5");
+
+    return false;
+}
+
+</script>
+
+</body>
+</html>
