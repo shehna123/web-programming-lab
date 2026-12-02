@@ -48,4 +48,40 @@ if(isset($_POST['submit']))
     else if(!is_numeric($age))
     {
         echo "Age should be numbers only<br>";
-   
+    }
+    else if($age < 1 || $age > 100)
+    {
+        echo "Age should be between 1 to 100<br>";
+    }
+
+    // 4. Password Validation
+    else if($password == "")
+    {
+        echo "Password can't be blank<br>";
+    }
+    else if(strlen($password) < 6)
+    {
+        echo "Password must be at least 6 characters<br>";
+    }
+
+    // 5. Confirm Password Validation
+    else if($cpassword == "")
+    {
+        echo "Confirm Password can't be blank<br>";
+    }
+    else if($password != $cpassword)
+    {
+        echo "Password and Confirm Password do not match<br>";
+    }
+
+    else
+    {
+        echo "<h3 style='color:green;'>Registration Successful!</h3>";
+        echo "Name : $name <br>";
+        echo "Email : $email <br>";
+        echo "Age : $age <br>";
+    }
+}
+?>
+</body>
+</html>
